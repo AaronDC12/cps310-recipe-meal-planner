@@ -1,188 +1,137 @@
-\# CPS 310 Final Project
+# CPS 310 Final Project: Recipe & Meal Planner
 
-\# Recipe \& Meal Planner
+A Python command-line application for browsing recipes, managing favorite recipes, planning meals for an entire week, and generating grocery lists.
 
+## Features
 
+### Recipe Management
+- List all available recipes.
+- Search recipes by name.
+- Filter recipes by category.
+- View recipe details, including ingredients, servings, and preparation and cooking times.
+- Add and remove favorite recipes.
+- View saved favorite recipes.
 
-A Python command-line application for browsing recipes, managing favorite recipes, and planning meals for an entire week.
+### Weekly Meal Planning
+- Create a 7-day meal plan from Monday through Sunday.
+- Assign recipes to selected weekdays.
+- View the weekly meal plan.
+- Save and load meal plans using JSON files.
 
+### Grocery List Generation
+- Generate a grocery list from the weekly meal plan.
+- Combine duplicate ingredients with matching units.
+- Keep ingredients with different units separate.
+- Sort grocery list items alphabetically.
 
+## Project Files
 
-\## Features
+- `app.py` — Main application and interactive menu.
+- `recipe_utils.py` — Recipe, favorites, meal-planning, and grocery-list functions.
+- `test_recipe_utils.py` — Automated tests for utility functions.
+- `recipes.json` — Recipe data.
+- `config.json` — Application configuration.
+- `favorites.json` — Saved favorite recipes.
+- `meal_plan.json` — Saved weekly meal plan.
+- `requirements.txt` — Python dependencies.
+- `Dockerfile` — Instructions for building the Docker image.
+- `.dockerignore` — Files excluded from the Docker build.
+- `.github/workflows/tests.yml` — GitHub Actions automated testing workflow.
 
+## Setup
 
+Python 3.12 or newer is recommended.
 
-\### Recipe Management
-
-\- List all available recipes.
-
-\- Search recipes by name.
-
-\- Filter recipes by category.
-
-\- View recipe details, including ingredients, servings, and preparation and cooking times.
-
-\- Add and remove favorite recipes.
-
-\- View saved favorite recipes.
-
-
-
-\### Weekly Meal Planning
-
-\- Create a 7-day meal plan from Monday through Sunday.
-
-\- Assign a recipe to a selected weekday.
-
-\- View all seven days in the weekly meal plan.
-
-\- Save and load meal plans using JSON files.
-
-\- Keep meal plans saved when the application is closed and restarted.
-
-
-
-\### Grocery List
-
-\- Grocery list generation is a planned project feature and has not yet been implemented.
-
-
-
-\## Project Files
-
-
-
-\- `app.py` — Main application and interactive menu.
-
-\- `recipe\_utils.py` — Recipe, favorites, and meal-planning utility functions.
-
-\- `test\_recipe\_utils.py` — Automated tests for utility functions.
-
-\- `recipes.json` — Recipe data.
-
-\- `config.json` — Application configuration.
-
-\- `requirements.txt` — Python dependencies.
-
-
-
-\## Setup
-
-
-
-\### Windows
-
-
+### Windows
 
 ```powershell
-
 python -m venv .venv
-
-.\\.venv\\Scripts\\Activate.ps1
-
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-
 ```
 
-
-
-\### macOS
-
-
+### macOS
 
 ```bash
-
 python3 -m venv .venv
-
 source .venv/bin/activate
-
 python3 -m pip install -r requirements.txt
-
 ```
 
+## Run the Application
 
-
-\## Run the Application
-
-
-
-\### Windows
-
-
+### Windows
 
 ```powershell
-
 python app.py
-
 ```
 
-
-
-\### macOS
-
-
+### macOS
 
 ```bash
-
 python3 app.py
-
 ```
 
+Follow the interactive menu to browse recipes, manage favorites, plan meals, and generate a grocery list.
 
+## Run Tests
 
-\## Run Tests
+Run the automated test suite with pytest.
 
-
-
-\### Windows
-
-
+### Windows
 
 ```powershell
-
 python -m pytest -v
-
 ```
 
-
-
-\### macOS
-
-
+### macOS
 
 ```bash
-
 python3 -m pytest -v
-
 ```
 
+The project has **23 automated tests** covering recipe utilities, favorites, weekly meal planning, and grocery-list generation, including boundary and error-handling cases.
 
+## Docker
 
-The project currently has \*\*17 passing automated tests\*\* covering recipe utilities, favorites, and weekly meal planning.
+Build the Docker image from the project directory:
 
+```bash
+docker build -t recipe-meal-planner .
+```
 
+Run the application inside a container:
 
-\## Data Files
+```bash
+docker run -it --rm recipe-meal-planner
+```
 
+Docker must be installed and running before building or running the container.
 
+## Continuous Integration
 
-The application saves user data in local JSON files:
+GitHub Actions automatically runs the pytest test suite when code is pushed to the `main` branch or when a pull request targets `main`.
 
+The workflow is located at:
 
+`.github/workflows/tests.yml`
 
-\- `favorites.json` — Saved favorite recipe names.
+Successful workflow checks help verify that changes do not break the automated tests.
 
-\- `meal\_plan.json` — Saved weekly meal plan.
+## Data Files
 
+The application uses local JSON files to store recipe and user data:
 
+- `recipes.json` — Available recipe information.
+- `favorites.json` — Saved favorite recipe names.
+- `meal_plan.json` — Saved weekly meal plan.
 
-These files are generated when the application saves favorites or meal plans.
+## Development Progress
 
+The three selected project features are implemented:
 
+1. Recipe Favorites
+2. 7-Day Meal Planning
+3. Grocery List Generation
 
-\## Development Progress
-
-
-
-Completed features
-
+The project also includes automated testing, Docker support, and GitHub Actions continuous integration.
