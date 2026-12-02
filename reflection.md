@@ -1,138 +1,96 @@
-\# CPS 310 Final Project Reflection
+# CPS 310 Final Project Reflection
+## Recipe & Meal Planner
 
-\## Recipe \& Meal Planner
+### 1. Project Overview
 
+For my CPS 310 final project, I developed a Recipe & Meal Planner application using Python. The purpose of the application is to help users browse recipes, manage favorite recipes, organize meals throughout the week, and generate grocery lists from their meal plans.
 
+The application uses a command-line interface and JSON files to store recipe and user data.
 
-\### 1. Project Overview
+### 2. Features Selected
 
+The three features selected for this project were:
 
+1. Recipe Favorites
+2. 7-Day Meal Planning
+3. Grocery List Generation
 
-For my CPS 310 final project, I am developing a Recipe \& Meal Planner application using Python. The purpose of the application is to help users browse recipes, save favorite recipes, and organize meals throughout the week.
+### 3. Features Implemented
 
+I successfully implemented all three selected features.
 
-
-\### 2. Features Selected
-
-
-
-The three features selected for this project are:
-
-
-
-1\. Recipe Favorites
-
-2\. 7-Day Meal Planning
-
-3\. Grocery List Generation
-
-
-
-\### 3. Features Implemented
-
-
-
-I successfully implemented two of the three selected features.
-
-
-
-\*\*Recipe Favorites\*\*
-
-
+**Recipe Favorites**
 
 Users can add recipes to their favorites, remove recipes from their favorites, and view their saved favorite recipes. Favorite information is stored in a JSON file so it can be loaded again when the application restarts.
 
-
-
-\*\*7-Day Meal Planning\*\*
-
-
+**7-Day Meal Planning**
 
 Users can assign recipes to individual days of the week, from Monday through Sunday. The application displays the complete weekly meal plan and saves it in a JSON file. I tested that the meal plan remains available after restarting the application.
 
+**Grocery List Generation**
 
+Users can generate a grocery list based on the recipes in their weekly meal plan. The application combines ingredients when their names and units match, adds their quantities together, and keeps ingredients with different units separate. The grocery list is displayed in alphabetical order.
 
-\*\*Grocery List Generation\*\*
+### 4. GitHub and Development Process
 
+I used Git and GitHub to organize my development work and track progress.
 
+I created issues for the selected features and used separate feature branches to develop them. I completed and merged these pull requests:
 
-This feature is planned but has not yet been implemented.
+- PR #4: Implement recipe favorites.
+- PR #5: Implement 7-day meal planning.
+- PR #6: Add grocery list generation, Docker, and CI.
 
+I used meaningful commit messages to document changes. I also updated the main branch after merging my feature pull requests.
 
+This process helped me understand how branches, commits, issues, and pull requests work together in a development project.
 
-\### 4. GitHub and Development Process
+### 5. Testing
 
+I used pytest to test the application's utility functions and verify that the features work correctly.
 
+The final test suite contains **23 automated tests, and all 23 passed**.
 
-I used Git and GitHub to organize my development work.
+For grocery list generation, I added tests for combining duplicate ingredients, keeping different units separate, handling empty meal plans, skipping unplanned days, handling unknown recipes, and rejecting invalid quantities.
 
+I also manually tested the application through its command-line menu. I verified that grocery lists could be generated from the weekly meal plan.
 
+### 6. Docker and Continuous Integration
 
-I created GitHub Issues to track the three selected features and used separate feature branches to develop the implemented features.
+I added a Dockerfile and `.dockerignore` to make the application easier to build and run in a container.
 
+I successfully built the Docker image and ran the application inside a Docker container.
 
+I also created a GitHub Actions workflow that automatically runs pytest when code is pushed to the main branch or when a pull request targets main.
 
-I completed and merged the following pull requests:
+For pull request #6, both automated checks passed:
+- Python Tests
+- GitGuardian Security Checks
 
+This helped verify that the project passed its tests and did not contain detected secrets.
 
+### 7. Challenges and Development Decisions
 
-\- PR #4: Implement recipe favorites.
+One important development decision involved how grocery list ingredients should be combined. I decided to combine ingredients only when both the ingredient name and unit match. For example, two entries for chicken measured in pounds can be combined, but an entry measured in pounds should remain separate from one measured in ounces. I chose this approach because the project does not include a unit-conversion system, and combining different units without conversion could produce incorrect quantities.
 
-\- PR #5: Implement 7-day meal planning.
+I also encountered a Docker setup issue when the Docker Engine was not running. The initial Docker build could not connect to the Docker daemon. After starting Docker Desktop, I verified that Docker was running and successfully built and launched the application.
 
+Another lesson was the importance of testing unusual inputs, not just normal use cases. The additional grocery-list tests helped verify how the application handles empty plans, missing recipes, and invalid quantities.
 
+### 8. AI-Assisted Development
 
-I also created meaningful commits to document my changes and updated the README to describe the implemented functionality.
+I used AI assistance during development to help review and improve code, implement grocery list generation, add automated tests, and configure Docker and GitHub Actions.
 
+I did not rely only on the suggested code. I checked the changes by running the application, executing the pytest suite, building the Docker image, and running the application inside the container.
 
+The final results included 23 passing tests and successful GitHub Actions checks. This helped me understand that AI suggestions still need to be reviewed and tested before being included in a project.
 
-\### 5. Testing
+### 9. Future Improvements
 
+Although the three selected features are complete, the application could still be improved. Possible future improvements include adding more recipes, improving input validation, supporting ingredient unit conversions, and developing a graphical user interface.
 
+### 10. Conclusion
 
-I expanded the automated tests using pytest.
+This project helped me improve my Python programming, debugging, testing, and GitHub workflow skills. I successfully implemented all three selected features: Recipe Favorites, 7-Day Meal Planning, and Grocery List Generation.
 
-
-
-The test suite currently contains 17 tests, and all 17 tests pass.
-
-
-
-I also manually tested the application by adding a recipe to the weekly meal plan, viewing the seven-day schedule, closing the application, and restarting it to confirm that the saved meal plan loaded correctly.
-
-
-
-\### 6. Challenges and Lessons Learned
-
-
-
-One important part of this project was learning how to save and load application data using JSON files.
-
-
-
-I also gained experience organizing code into reusable utility functions and testing those functions with pytest.
-
-
-
-Using Git branches and pull requests helped me organize my work and understand how changes can be developed and merged into the main branch.
-
-
-
-\### 7. Future Improvements
-
-
-
-The next major feature I plan to implement is grocery list generation based on the recipes in the weekly meal plan.
-
-
-
-I would also like to continue improving the application and adding more tests as development progresses.
-
-
-
-\### 8. Conclusion
-
-
-
-This project has helped me improve my Python programming, debugging, testing, and GitHub workflow skills. I have successfully implemented recipe favorites and weekly meal planning, and I plan to continue developing the remaining grocery list feature.
-
+I also gained experience using pytest, Docker, GitHub Actions, feature branches, and pull requests. Overall, this project gave me practical experience developing, testing, and organizing a software application.
