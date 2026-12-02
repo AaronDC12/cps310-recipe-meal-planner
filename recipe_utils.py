@@ -4,44 +4,6 @@
 import json
 
 
-def load_config(filename):
-    """Load application configuration from a JSON file."""
-    with open(filename, encoding="utf-8") as file:
-        return json.load(file)
-
-
-def load_recipes(filename):
-    """Load recipe data from a JSON file."""
-    with open(filename, encoding="utf-8") as file:
-        return json.load(file)
-
-
-def search_by_name(recipes, search_term):
-    """Return recipes whose names contain the search term."""
-    search_term = search_term.lower()
-    return [
-        recipe
-        for recipe in recipes
-        if search_term in recipe["name"].lower()
-    ]
-
-
-def filter_by_category(recipes, category):
-    """Return recipes that match the requested category."""
-    category = category.lower()
-    return [
-        recipe
-        for recipe in recipes
-        if recipe["category"].lower() == category
-    ]
-
-
-
-"""Utility functions for the Recipe & Meal Planner."""
-
-import json
-
-
 WEEKDAYS = [
     "Monday",
     "Tuesday",
@@ -69,8 +31,7 @@ def search_by_name(recipes, search_term):
     """Return recipes whose names contain the search term."""
     search_term = search_term.lower()
     return [
-        recipe
-        for recipe in recipes
+        recipe for recipe in recipes
         if search_term in recipe["name"].lower()
     ]
 
@@ -79,8 +40,7 @@ def filter_by_category(recipes, category):
     """Return recipes that match the requested category."""
     category = category.lower()
     return [
-        recipe
-        for recipe in recipes
+        recipe for recipe in recipes
         if recipe["category"].lower() == category
     ]
 
@@ -115,8 +75,7 @@ def toggle_favorite(favorites, recipe_name):
 def filter_favorites(recipes, favorites):
     """Return only recipes whose names are in the favorites list."""
     return [
-        recipe
-        for recipe in recipes
+        recipe for recipe in recipes
         if recipe["name"] in favorites
     ]
 
@@ -159,3 +118,60 @@ def display_meal_plan(meal_plan):
         (day, meal_plan.get(day))
         for day in WEEKDAYS
     ]
+
+
+def generate_grocery_list(recipes, meal_plan):
+    """
+    Generate a grocery list from the recipes in a weekly meal plan.
+
+    Ingredients with the same name and unit are combined.
+    Unplanned days are ignored.
+    """
+    recipe_lookup = {
+        recipe["name"].casefold(): recipe
+        for recipe in recipes
+    }
+
+    grocery_items = {}
+
+    for day in WEEKDAYS:
+        recipe_name = meal_plan.get(day)
+
+        if not recipe_name:
+            continue
+
+        recipe = recipe_lookup.get(recipe_name.casefold())
+
+        if recipe is None:
+            raise ValueError(
+                f"Recipe '{recipe_name}' in {day} was not found."
+            )
+
+        for ingredient in recipe.get("ingredients", []):
+            name = ingredient["name"].strip()
+            unit = ingredient.get("unit", "").strip()
+            quantity = ingredient.get("quantity", 0)
+
+            if not name:
+                continue
+
+            if not isinstance(quantity, (int, float)):
+                raise ValueError(
+                    f"Invalid quantity for ingredient '{name}'."
+                )
+
+            key = (name.casefold(), unit.casefold())
+
+            if key not in grocery_items:
+                grocery_items[key] = {
+                    "name": name,
+                    "quantity": quantity,
+                    "unit": unit,
+                }
+            else:
+                grocery_items[key]["quantity"] += quantity
+
+    return sorted(
+        grocery_items.values(),
+        key=lambda item: item["name"].casefold()
+    )
