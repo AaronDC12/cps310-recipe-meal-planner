@@ -11,6 +11,7 @@ from recipe_utils import (
     display_meal_plan,
     filter_by_category,
     filter_favorites,
+    generate_grocery_list,
     load_config,
     load_favorites,
     load_meal_plan,
@@ -181,3 +182,91 @@ def test_display_meal_plan_includes_all_seven_days():
     assert len(result) == 7
     assert result[0] == ("Monday", "Chicken Alfredo")
     assert result[1] == ("Tuesday", None)
+
+
+# Grocery list tests
+
+def test_generate_grocery_list_combines_duplicate_ingredients():
+    recipes = [
+        {
+            "name": "Pasta",
+            "ingredients": [
+                {"name": "Tomato", "quantity": 2, "unit": "cup"}
+            ],
+        }
+    ]
+    meal_plan = {day: None for day in WEEKDAYS}
+    meal_plan["Monday"] = "Pasta"
+    meal_plan["Tuesday"] = "Pasta"
+
+    result = generate_grocery_list(recipes, meal_plan)
+
+    assert result == [
+        {"name": "Tomato", "quantity": 4, "unit": "cup"}
+    ]
+
+
+def test_generate_grocery_list_keeps_different_units_separate():
+    recipes = [
+        {
+            "name": "Pasta",
+            "ingredients": [
+                {"name": "Tomato", "quantity": 2, "unit": "cup"},
+                {"name": "Tomato", "quantity": 3, "unit": "oz"},
+            ],
+        }
+    ]
+    meal_plan = {day: None for day in WEEKDAYS}
+    meal_plan["Monday"] = "Pasta"
+
+    result = generate_grocery_list(recipes, meal_plan)
+
+    assert len(result) == 2
+
+
+def test_generate_grocery_list_empty_plan():
+    recipes = []
+    meal_plan = {day: None for day in WEEKDAYS}
+
+    assert generate_grocery_list(recipes, meal_plan) == []
+
+
+def test_generate_grocery_list_skips_empty_days():
+    recipes = [
+        {
+            "name": "Pasta",
+            "ingredients": [
+                {"name": "Tomato", "quantity": 2, "unit": "cup"}
+            ],
+        }
+    ]
+    meal_plan = {day: None for day in WEEKDAYS}
+    meal_plan["Monday"] = "Pasta"
+
+    result = generate_grocery_list(recipes, meal_plan)
+
+    assert len(result) == 1
+
+
+def test_generate_grocery_list_unknown_recipe():
+    meal_plan = {day: None for day in WEEKDAYS}
+    meal_plan["Monday"] = "Missing Recipe"
+
+    with pytest.raises(ValueError):
+        generate_grocery_list([], meal_plan)
+
+
+def test_generate_grocery_list_invalid_quantity():
+    recipes = [
+        {
+            "name": "Pasta",
+            "ingredients": [
+                {"name": "Tomato", "quantity": "many", "unit": "cup"}
+            ],
+        }
+    ]
+    meal_plan = {day: None for day in WEEKDAYS}
+    meal_plan["Monday"] = "Pasta"
+
+    with pytest.raises(ValueError):
+        generate_grocery_list(recipes, meal_plan)
